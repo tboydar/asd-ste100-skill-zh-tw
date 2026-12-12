@@ -23,6 +23,19 @@ An LLM agent parsing another agent's output is in a strikingly similar position 
 
 More examples, including illustrations of the official STE rules themselves, in [`examples/before-after.md`](examples/before-after.md).
 
+## Fork exercise · Check the meaning after an edit
+
+Suppose the original instruction reads “After you save the export, open the file and check that it contains 24 data rows, excluding the header.” Try this revision.
+
+1. Save the exported file.
+2. Open the file.
+3. Count the data rows. Exclude the header row.
+4. Make sure that the count is 24.
+
+**Test the boundary.** A file with one header and 23 data rows fails the check, even though it has 24 rows in total. A file with one header and 24 data rows passes.
+
+Compare the [linter fixtures](examples/linter-edge-cases.md) with the [writing rules summary](references/writing-rules.md). A structural check cannot establish what counts as a data row. For a formal review, check the wording against both parts of the standard described in the [ASD-STE100 FAQ](https://www.asd-ste100.org/STE_faq.html). This exercise illustrates meaning preservation and makes no compliance claim.
+
 ## What This Skill Does
 
 1. Picks a mode. **Strict** covers procedures, error messages, and tool descriptions. **STE-flavored** covers READMEs, PR descriptions, and explanatory prose. STE-flavored keeps the sentence discipline but not the fixed-vocabulary lockdown.

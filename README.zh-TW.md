@@ -21,6 +21,19 @@ LLM agent 解析另一個 agent 的輸出時，處境驚人地相似——沒有
 
 更多範例（包含 STE 官方規則本身的示範）見 [`examples/before-after.md`](examples/before-after.md)。
 
+## 本分支練習｜改寫之後，驗收條件還在嗎？
+
+假設原句是「After you save the export, open the file and check that it contains 24 data rows, excluding the header.」試著把動作拆開，同時保留「標題列不計」的條件。
+
+1. Save the exported file.
+2. Open the file.
+3. Count the data rows. Exclude the header row.
+4. Make sure that the count is 24.
+
+**試算邊界。** 一列標題加 23 筆資料，總共雖有 24 列，仍須判定未通過。一列標題加 24 筆資料才符合要求。
+
+可對讀[改寫範例](examples/before-after.zh-TW.md)與[寫作規則摘要](references/writing-rules.zh-TW.md)。結構檢查無法替讀者判斷哪些列要納入計算。正式審查時，還要依 [ASD-STE100 官方 FAQ](https://www.asd-ste100.org/STE_faq.html)介紹的寫作規則與受控字典逐項核對。本例只示範如何保留原意，未宣稱符合全部標準。
+
 ## 這個 skill 做什麼
 
 1. **選擇模式。** **嚴格模式（Strict）** 涵蓋程序、錯誤訊息與工具描述。**STE 風格模式（STE-flavored）** 涵蓋 README、PR 描述與說明性散文。STE 風格模式保留句子紀律，但不套用固定詞彙的封鎖。
